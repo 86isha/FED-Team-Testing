@@ -98,6 +98,7 @@ export default function Navbar() {
     },
     {
       id: "web-development",
+      path:"/src/pages/servicepages/WebsiteDevelopment.jsx",
       icon: <Monitor className="h-5 w-5 text-blue-600" />,
       title: "Web Development",
       desc: "Responsive websites and modern web apps built with best practices.",
@@ -109,6 +110,7 @@ export default function Navbar() {
     },
     {
       id: "cloud-solutions",
+      path:"/src/pages/servicepages/CloudSolution.jsx",
       icon: <Cloud className="h-5 w-5 text-cyan-600" />,
       title: "Cloud Solutions",
       desc: "Scalable cloud infrastructure and migration for performance & security.",
@@ -120,6 +122,7 @@ export default function Navbar() {
     },
     {
       id: "marketing-services",
+      path:"/src/pages/servicepages/SocialMediaMarketing.jsx",
       icon: <Megaphone className="h-5 w-5 text-pink-600" />,
       title: "Social Media Marketing",
       desc: "Data-driven strategies to grow your brand and improve ROI.",
@@ -131,6 +134,7 @@ export default function Navbar() {
     },
     {
       id: "finance-accounting",
+      path:"/src/pages/servicepages/FinanceConsulting.jsx",
       icon: <Calculator className="h-5 w-5 text-green-600" />,
       title: "Finance & Accounting",
       desc: "End-to-end financial services to ensure compliance & optimize cash flow.",
@@ -142,9 +146,22 @@ export default function Navbar() {
     },
     {
       id: "business-solutions",
+      path:"/src/pages/servicepages/BusinessSolutions.jsx",
       icon: <Briefcase className="h-5 w-5 text-purple-600" />,
       title: "Business Solutions",
       desc: "Strategic consulting and automation to streamline operations.",
+      bullets: [
+        { text: "Business Strategy", icon: <TrendingUp className="h-3.5 w-3.5 text-purple-600" /> },
+        { text: "Operational Efficiency", icon: <Workflow className="h-3.5 w-3.5 text-purple-600" /> },
+        { text: "Process Automation", icon: <Settings className="h-3.5 w-3.5 text-purple-600" /> },
+      ],
+    },
+    {
+      id: "aichatbot",
+      path:"/src/pages/servicepages/AIChatBot.jsx",
+      icon: <Briefcase className="h-5 w-5 text-purple-600" />,
+      title: "AI Chat Bot",
+      desc: "Intelligent chat solutions to enhance customer engagement.",
       bullets: [
         { text: "Business Strategy", icon: <TrendingUp className="h-3.5 w-3.5 text-purple-600" /> },
         { text: "Operational Efficiency", icon: <Workflow className="h-3.5 w-3.5 text-purple-600" /> },

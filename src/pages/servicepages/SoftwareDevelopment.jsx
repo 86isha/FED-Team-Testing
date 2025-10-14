@@ -1,280 +1,179 @@
-// // pages/services/SoftwareDevelopment.jsx
-// import Layout from "../../components/ServicesLayout";
-
-// export default function SoftwareDevelopment() {
-//   return (
-//     <Layout
-//       title="Software Development"
-//       subtitle="Custom software solutions tailored to your business needs."
-//       bannerImg="https://mailchimp.com/ctf/images/yzco4xsimv0y/4BOMY7Hzoa3xFaoVgolLCa/b6fd7823057f45c030b474931589e70b/header__1_.png?w=1520&fm=avif&q=60"
-//       intro="We plan, build, and scale robust software that maps to your exact workflows."
-//       description="From discovery to deployment, we deliver reliable applications with clean architecture, CI/CD, testing, and documentation. Expect measurable outcomes, not just code."
-//       items={[
-//         {
-//           heading: "Enterprise Applications",
-//           copy: "Secure role-based apps to streamline operations and unify data across teams.",
-//           img: "https://mailchimp.com/ctf/images/yzco4xsimv0y/4BOMY7Hzoa3xFaoVgolLCa/b6fd7823057f45c030b474931589e70b/header__1_.png?w=1520&fm=avif&q=60",
-//         },
-//         {
-//           heading: "SaaS Products",
-//           copy: "Multi-tenant SaaS with subscriptions, metering, admin panels, and analytics.",
-//           img: "https://mailchimp.com/ctf/images/yzco4xsimv0y/4BOMY7Hzoa3xFaoVgolLCa/b6fd7823057f45c030b474931589e70b/header__1_.png?w=1520&fm=avif&q=60",
-//         },
-//         {
-//           heading: "API Development",
-//           copy: "REST/GraphQL APIs with versioning, rate limiting, and great developer DX.",
-//           img: "https://mailchimp.com/ctf/images/yzco4xsimv0y/4BOMY7Hzoa3xFaoVgolLCa/b6fd7823057f45c030b474931589e70b/header__1_.png?w=1520&fm=avif&q=60",
-//         },
-//       ]}
-//       ctas={{
-//         primary: { label: "Book a discovery call", href: "/contact?service=software-development" },
-//         secondary: { label: "See case studies", href: "/work" },
-//       }}
-//       faqs={[
-//         { q: "Which stacks do you use?", a: "Node/TypeScript, Python, Postgres, Redis, Docker/K8s—fit to your context." },
-//         { q: "Do you maintain after launch?", a: "Yes—SLAs, monitoring, updates, and an agreed release cadence." },
-//       ]}
-//     />
-//   );
-// }
+import Hero from '../../components/services/Hero.jsx';
+import Steps from '../../components/services/Steps.jsx';
+import ProblemSolution from '../../components/services/ProblemSol.jsx';
+import softwareimg from '../../assets/images/software.jpg';
+import SubServices from '../../components/services/SubServices.jsx';
+import Innovate from '../../components/services/Innovate.jsx';
+import TechStackGrid from '../../components/services/TechStack.jsx';
+import FaqItem from '../../components/services/FaqItems.jsx';
 
 
-import React, { useEffect, useRef, useState } from "react";
-import "./software-dev.css";
+
 
 export default function SoftwareDevelopment() {
-  // Sticky subnav active state
-  const [active, setActive] = useState("overview");
-  const sections = ["overview", "capabilities", "features", "case-studies", "faq", "get-started"];
-  const observerRef = useRef(null);
-
-  useEffect(() => {
-    const opts = { rootMargin: "-40% 0px -50% 0px", threshold: 0 };
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) setActive(e.target.id);
-      });
-    }, opts);
-    sections.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
-    observerRef.current = io;
-    return () => io.disconnect();
-  }, []);
-
   return (
-    <div className="sd-wrap">
-      {/* HERO */}
-      <header className="sd-hero">
-        <div className="sd-hero__bg" />
-        <div className="sd-container sd-hero__inner">
-          <p className="sd-eyebrow">Software Development</p>
-          <h1 className="sd-title">
-            Build scalable products—faster, safer, and with measurable impact
-          </h1>
-          <p className="sd-subtitle">
-            From idea to launch, we design, develop, and operate modern apps with clean
-            architecture, secure cloud, and conversion-focused UX.
-          </p>
-          <div className="sd-cta-row">
-            <a className="sd-btn sd-btn--primary" href="/contact">Get a proposal</a>
-            <a className="sd-btn sd-btn--ghost" href="/services">See all services</a>
+    <>
+    <div className='bg-[#0b1320]'>
+      <Hero
+        servicetitle={"Software Development"}
+        heading={"Turning Ideas Into Intelligent Software"}
+        subheading={"We build custom software solutions tailored to your vision — from concept to deployment. Scalable, secure, and high-performing applications that give your business the digital edge it needs."}
+      />
+      
+      <ProblemSolution
+  problemimg={softwareimg}
+  descheading="Outdated Systems Can’t Keep Up With Modern Business"
+  desccontent="Legacy software, manual processes, and fragmented systems slow your business down. When your software can’t evolve, your growth, productivity, and customer satisfaction take the hit."
+  imgheading="We Engineer Future-Ready Software 💡"
+  imgcontent="From concept to deployment, we build scalable, high-performance software tailored to your operations. With modern architectures and agile development, your business stays ahead of the curve."
+/>
+
+      <SubServices heading={"Our Custom Software Development Expertise"} subservices={softwareSubServices} />
+       <Innovate heading={"SoseoTech — Code. Create. Elevate."} subheading={"We craft intelligent software solutions that accelerate innovation and drive business growth."} buttonText={"Explore Now"} />
+      <Steps
+        heading={"Our Software Development Lifecycle"}
+        stepsData={softwareStepsData}
+      />
+      <TechStackGrid techStack={softwareDevTechStack} />
+      
+         <section id="faq" className="pb-20 bg-gradient-to-b from-gray-900 via-[#0f172a] to-gray-900 text-white">
+        <div className="max-w-5xl border-t border-gray-500 pt-20 mx-auto px-6">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
+            Frequently Asked Questions
+          </h2>
+
+          <div className="space-y-4">
+            {faqData.map((qa, i) => (
+              <FaqItem key={i} {...qa} />
+            ))}
           </div>
-          <div className="sd-hero__art" aria-hidden="true" />
         </div>
-      </header>
+      </section>
 
-      {/* STICKY SUB-NAV */}
-      <nav className="sd-subnav">
-        <div className="sd-container sd-subnav__row">
-          {[
-            ["overview","Overview"],
-            ["capabilities","Capabilities"],
-            ["features","Features"],
-            ["case-studies","Case studies"],
-            ["faq","FAQ"],
-            ["get-started","Get started"],
-          ].map(([id, label]) => (
-            <a key={id} href={`#${id}`} className={`sd-subnav__link ${active===id ? "is-active" : ""}`}>
-              {label}
-            </a>
-          ))}
         </div>
-      </nav>
-
-      <main>
-        {/* OVERVIEW (Alt blocks, like Mailchimp sections) */}
-        <section id="overview" className="sd-section">
-          <div className="sd-container">
-            <div className="sd-split">
-              <div className="sd-split__txt">
-                <h2>Ship value quickly with a modern stack</h2>
-                <p>
-                  We use proven patterns—domain-driven design, clean APIs, CI/CD, and observability—
-                  to deliver features in weeks, not months. Reduce risk, accelerate learning, and keep
-                  total cost in control.
-                </p>
-                <ul className="sd-list">
-                  <li>React/Next.js, Node/Java, Python APIs</li>
-                  <li>Postgres, MongoDB, Redis; event queues</li>
-                  <li>Docker + Kubernetes; IaC with Terraform</li>
-                </ul>
-              </div>
-              <div className="sd-split__media sd-media-card">
-                <div className="sd-media-img sd-img--code" />
-                <p className="sd-media-cap">Clean architecture, typed APIs, automated tests</p>
-              </div>
-            </div>
-
-            <div className="sd-split sd-split--rev">
-              <div className="sd-split__txt">
-                <h2>Performance, security & reliability—built-in</h2>
-                <p>
-                  Performance budgets, OWASP-aligned security reviews, and error budgets with SLOs keep
-                  your product fast, safe, and stable under load.
-                </p>
-                <ul className="sd-list">
-                  <li>Auth, roles, rate-limits, audit logs</li>
-                  <li>SAST/DAST checks in pipeline</li>
-                  <li>Tracing + metrics + structured logs</li>
-                </ul>
-              </div>
-              <div className="sd-split__media sd-media-card">
-                <div className="sd-media-img sd-img--metrics" />
-                <p className="sd-media-cap">Dashboards for latency, errors, and throughput</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* CAPABILITIES GRID (akin to feature groups) */}
-        <section id="capabilities" className="sd-section sd-section--alt">
-          <div className="sd-container">
-            <h2 className="sd-center">End-to-end capabilities</h2>
-            <p className="sd-center sd-muted">Everything you need from discovery to post-launch growth.</p>
-            <div className="sd-grid">
-              {[
-                ["Product discovery","User journeys, scope, prioritisation"],
-                ["UX/UI & Design systems","Design tokens, accessibility, patterns"],
-                ["Web & Mobile apps","React/Next.js, Android/iOS, PWAs"],
-                ["Back-end & APIs","REST/GraphQL, microservices, eventing"],
-                ["Cloud & DevOps","AWS/Azure/GCP, CI/CD, IaC, K8s"],
-                ["Data & Analytics","Warehousing, dashboards, experimentation"],
-              ].map(([t, d]) => (
-                <article key={t} className="sd-card">
-                  <h3>{t}</h3>
-                  <p>{d}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* FEATURES (alternating) */}
-        <section id="features" className="sd-section">
-          <div className="sd-container">
-            <div className="sd-feature">
-              <div className="sd-feature__media sd-media-card">
-                <div className="sd-media-img sd-img--deploy" />
-              </div>
-              <div className="sd-feature__txt">
-                <h2>Zero-drama releases</h2>
-                <p>Feature flags, blue-green deploys, and rollbacks—so launches are boring in the best way.</p>
-                <ul className="sd-list">
-                  <li>Canary + health checks + alerts</li>
-                  <li>Staging parity, seed data, snapshots</li>
-                  <li>Auto-scaling under traffic spikes</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="sd-feature sd-feature--rev">
-              <div className="sd-feature__media sd-media-card">
-                <div className="sd-media-img sd-img--secure" />
-              </div>
-              <div className="sd-feature__txt">
-                <h2>Security that scales</h2>
-                <p>
-                  Secrets management, principle of least privilege, and continuous scans keep regulators
-                  and customers happy.
-                </p>
-                <ul className="sd-list">
-                  <li>OWASP checks, SBOM, dependency audits</li>
-                  <li>WAF, bot protection, rate-limits</li>
-                  <li>Backups, disaster recovery plans</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* CASE STUDIES / SOCIAL PROOF */}
-        <section id="case-studies" className="sd-section sd-section--alt">
-          <div className="sd-container">
-            <h2 className="sd-center">Results our clients see</h2>
-            <div className="sd-proof">
-              <div className="sd-proof__item">
-                <div className="sd-kpi">↑ 35%</div>
-                <p className="sd-kpi-cap">conversion uplift after UX overhaul</p>
-              </div>
-              <div className="sd-proof__item">
-                <div className="sd-kpi">↓ 28%</div>
-                <p className="sd-kpi-cap">cloud costs with right-sizing & caching</p>
-              </div>
-              <div className="sd-proof__item">
-                <div className="sd-kpi">99.95%</div>
-                <p className="sd-kpi-cap">targeted uptime with SRE practices</p>
-              </div>
-            </div>
-
-            <blockquote className="sd-quote">
-              “SOSEO launched features twice as fast without sacrificing quality. Our release days are calm now.”
-              <cite>— Product Head, SaaS client</cite>
-            </blockquote>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section id="faq" className="sd-section">
-          <div className="sd-container">
-            <h2 className="sd-center">Frequently asked questions</h2>
-            <div className="sd-faq">
-              {faqData.map((qa) => <FaqItem key={qa.q} {...qa} />)}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA BAND */}
-        <section id="get-started" className="sd-section sd-cta-band">
-          <div className="sd-container sd-cta-band__row">
-            <div>
-              <p className="sd-eyebrow">Next step</p>
-              <h2>Book a 15-min product consult</h2>
-              <p className="sd-muted">We’ll map quick wins and a 60-day delivery plan for your roadmap.</p>
-            </div>
-            <div className="sd-cta-row">
-              <a className="sd-btn sd-btn--primary" href="/contact">Talk to an expert</a>
-              <a className="sd-btn sd-btn--ghost" href="/case-studies">See case studies</a>
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
+    </>
   );
 }
 
-function FaqItem({ q, a }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className={`sd-qa ${open ? "is-open" : ""}`}>
-      <button className="sd-qa__q" onClick={() => setOpen(!open)}>
-        <span>{q}</span><span className="sd-qa__chev">⌄</span>
-      </button>
-      <div className="sd-qa__a">{a}</div>
-    </div>
-  );
-}
+const softwareStepsData = [
+  {
+    id: 1,
+    title: "Requirement Analysis",
+    description: [
+      "We collaborate with you to understand your business needs, project goals, and user expectations.",
+      "A detailed requirement document is created to define scope and functionality clearly.",
+    ],
+  },
+  {
+    id: 2,
+    title: "Design and Prototyping",
+    description: [
+      "Our UI/UX designers craft wireframes and prototypes to visualize your product’s look and flow.",
+      "This ensures a user-friendly interface before actual development begins.",
+    ],
+  },
+  {
+    id: 3,
+    title: "Development and Integration",
+    description: [
+      "Using modern tech stacks, our developers build scalable, maintainable, and high-performance software.",
+      "We integrate APIs, databases, and third-party services seamlessly.",
+    ],
+  },
+  {
+    id: 4,
+    title: "Testing and Deployment",
+    description: [
+      "Each module undergoes rigorous QA testing to ensure performance, security, and stability.",
+      "After approval, the product is deployed smoothly into the target environment.",
+    ],
+  },
+  {
+    id: 5,
+    title: "Support and Maintenance",
+    description: [
+      "We provide continuous support, updates, and performance monitoring.",
+      "Our goal is to ensure your software evolves alongside your business.",
+    ],
+  },
+];
+
+const softwareSubServices = {
+  "Custom Application Development": {
+    desc: [
+      "Tailored Software for Your Business Goals: We design and develop applications built specifically around your operational needs and objectives.",
+      "From Idea to Implementation: Our software development experts handle planning, architecture, coding, and deployment with precision.",
+      "Scalable & High-Performance Systems: Applications are designed to grow with your business while maintaining top-tier performance.",
+      "Cross-Platform Accessibility: Whether it’s web, mobile, or desktop, we ensure consistent experience and functionality everywhere.",
+    ],
+  },
+
+  "API & System Integration": {
+    desc: [
+      "Seamless System Connectivity: We integrate CRMs, ERPs, and third-party services for unified business operations.",
+      "Automated & Streamlined Workflows: Our integration services reduce manual work by enabling intelligent data flow between tools.",
+      "Secure API Architecture: We prioritize encryption, authentication, and error handling for safe and reliable communication.",
+      "Custom Integration Solutions: Built to fit your existing systems and optimize data synchronization across departments.",
+    ],
+  },
+
+  "Enterprise Software Solutions": {
+    desc: [
+      "Large-Scale, Reliable Systems: We build enterprise-grade software that supports complex data, user management, and multi-department operations.",
+      "Centralized Business Management: Combine analytics, reporting, and automation into a unified platform for better decision-making.",
+      "Modular & Flexible Design: Develop ERP, CRM, or HRM systems customized for your internal processes and business structure.",
+      "Security & Compliance Built-In: Meet industry standards with role-based access, encrypted data handling, and audit-ready solutions.",
+    ],
+  },
+
+  "Automation & Workflow Tools": {
+    desc: [
+      "Accelerate Efficiency through Automation: We develop tools that minimize manual work and enhance productivity.",
+      "Smart Triggers & Rule-Based Actions: Build automation workflows that respond to real-time business events.",
+      "Data-Driven Decision Support: Integrate analytics and AI to power intelligent task management and reporting.",
+      "Reduced Costs, Increased Output: Simplify complex workflows, save time, and optimize team collaboration.",
+    ],
+  },
+
+  "Maintenance & Support": {
+    desc: [
+      "Continuous Improvement & Optimization: We monitor and refine software for performance, security, and compatibility.",
+      "Quick Issue Resolution: Our support team ensures minimal downtime with timely fixes and proactive monitoring.",
+      "Version Upgrades & Feature Enhancements: Keep your software updated with the latest technology advancements.",
+      "24/7 Technical Assistance: We provide dedicated support channels for smooth, uninterrupted operations.",
+    ],
+  },
+};
+const softwareDevTechStack = [
+  // 🧠 Programming Languages
+  { name: "Python", color: "#3776AB", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
+  { name: "C++", color: "#00599C", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" },
+  { name: "Java", color: "#E34A86", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
+  { name: "TypeScript", color: "#3178C6", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
+  { name: "JavaScript", color: "#F7DF1E", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
+
+  // ⚙️ Backend & Frameworks
+  { name: "Node.js", color: "#3C873A", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
+  { name: "Express", color: "#F0DB4F", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" },
+  { name: "FastAPI", color: "#009688", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" },
+  { name: "Django", color: "#092E20", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" },
+  { name: "Flask", color: "#000000", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" },
+
+  // 🗄️ Databases
+  { name: "MySQL", color: "#00758F", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" },
+  { name: "PostgreSQL", color: "#336791", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
+  { name: "MongoDB", color: "#4DB33D", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" },
+  { name: "Redis", color: "#DC382D", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" },
+
+  // ☁️ DevOps & Infrastructure
+  { name: "Docker", color: "#2496ED", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
+  { name: "Kubernetes", color: "#326CE5", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" },
+  { name: "Linux", color: "#FCC624", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" },
+  { name: "GitHub", color: "#fff", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
+  { name: "Git", color: "#F05032", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
+  { name: "AWS", color: "#FF9900", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg" },];
+
+
 
 const faqData = [
   { q: "How do you price a new build?",

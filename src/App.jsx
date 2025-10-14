@@ -17,6 +17,12 @@ import Technologies from "./pages/Technologies.jsx";
 import Teams from "./pages/Teams.jsx";
 
 import SoftwareDevelopment from "./pages/servicepages/SoftwareDevelopment.jsx";
+import WebsiteDevelopment from "./pages/servicepages/WebDev.jsx";
+import CloudSolution from "./pages/servicepages/CloudSol.jsx";
+import SocialMediaMarketing from "./pages/servicepages/SocialMarketing.jsx";
+import FinanceConsulting from "./pages/servicepages/Finance.jsx";
+import BusinessSolutions from "./pages/servicepages/Business.jsx";
+import AIChatBot from "./pages/servicepages/Chatbot.jsx";
 
 /* ---------- Always-on app shell: Navbar + page content + Footer ---------- */
 function ShellLayout() {
@@ -125,6 +131,12 @@ export default function App() {
           <Route path="/teams" element={<Teams />} />
 
           <Route path="/src/pages/servicepages/SoftwareDevelopment.jsx" element={<SoftwareDevelopment />} />
+          <Route path="/src/pages/servicepages/WebsiteDevelopment.jsx" element={<WebsiteDevelopment />} />
+          <Route path="/src/pages/servicepages/CloudSolution.jsx" element={<CloudSolution />} />
+          <Route path="/src/pages/servicepages/SocialMediaMarketing.jsx" element={<SocialMediaMarketing />} />
+          <Route path="/src/pages/servicepages/FinanceConsulting.jsx" element={<FinanceConsulting />} />
+          <Route path="/src/pages/servicepages/BusinessSolutions.jsx" element={<BusinessSolutions />} />
+          <Route path="/src/pages/servicepages/AIChatBot.jsx" element={<AIChatBot />} />
         </Route>
       </Routes>
     </HashRouter>
